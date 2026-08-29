@@ -1,41 +1,77 @@
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Layers3 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { techstack } from "../utils/techStack";
+import { motion, useReducedMotion } from "motion/react";
+
+const MotionMain = motion.main;
+const MotionHeader = motion.header;
+const MotionDiv = motion.div;
+const MotionSection = motion.section;
+
+const cardAnimation = {
+  hidden: { opacity: 0, y: 14 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: "easeOut" } },
+};
+
 const TechStack = () => {
   const navigate = useNavigate();
+  const reduceMotion = useReducedMotion();
   return (
-    <div className="xs:w-[90%] sm:w-[85%] md:w-[80%] lg:w-[70%] xl:w-[65%] 2xl:w-[50%] flex flex-col gap-5">
-      <div className="w-full flex items-center gap-3">
+    <MotionMain
+      className="inner-page"
+      initial={reduceMotion ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.25 }}
+    >
+      <div className="inner-nav">
         <button
           onClick={() => navigate("/")}
-          className="flex items-center dark:text-white/45 gap-1 text-gray-500"
+          className="text-link"
         >
           <ArrowLeft size={17} /> Back to Home
         </button>
-        <h1 className="text-xl font-bold dark:text-white">Tech Stack</h1>
       </div>
-
-      {techstack.map((stack) => (
-        <div
-          key={stack.label}
-          className=" w-full flex flex-col gap-2 px-5 py-6 shadow-sm border border-gray-200 dark:border-white/20  rounded-xl"
-        >
-          <h1 className="text-sm font-semibold text-gray-500 dark:text-white/45">
-            {stack.label}
-          </h1>
-          <div className="flex gap-3">
+      <MotionHeader
+        className="inner-header"
+        initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, delay: 0.05 }}
+      >
+        <p className="eyebrow">Toolkit</p>
+        <h1>Tools I use to turn ideas into products.</h1>
+        <p>I choose technology based on the problem—not the trend—and keep expanding this toolkit as I learn.</p>
+      </MotionHeader>
+      <MotionDiv
+        className="toolkit-grid"
+        initial={reduceMotion ? false : "hidden"}
+        animate="visible"
+        variants={{ visible: { transition: { staggerChildren: 0.06 } } }}
+      >
+        {techstack.map((stack, index) => (
+          <MotionSection
+            key={stack.label}
+            className="toolkit-card"
+            variants={reduceMotion ? undefined : cardAnimation}
+            whileHover={reduceMotion ? undefined : { y: -3 }}
+            transition={{ duration: 0.18 }}
+          >
+            <div className="toolkit-card-header">
+              <span className="toolkit-icon"><Layers3 size={16} /></span>
+              <div>
+                <span className="toolkit-number">0{index + 1}</span>
+                <h2>{stack.label}</h2>
+              </div>
+              <span className="toolkit-count">{stack.items.length}</span>
+            </div>
+            <div className="toolkit-items">
             {stack.items.map((item)=> (
-              <span
-                key={item}
-                className="text-xs font-semibold dark:text-gray-200 py-0.5 px-2 rounded-full  bg-slate-100 border border-slate-300 dark:bg-gray-200/10 dark:border-transparent "
-              >
-                {item}
-              </span>
+              <span key={item}>{item}</span>
             ))}
-          </div>
-        </div>
-      ))}
-    </div>
+            </div>
+          </MotionSection>
+        ))}
+      </MotionDiv>
+    </MotionMain>
   );
 };
 

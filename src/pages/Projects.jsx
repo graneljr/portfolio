@@ -1,41 +1,70 @@
 import { useNavigate } from "react-router-dom";
 import { recent_projects } from "../utils/recentProjects";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, FolderCode } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+
+const MotionMain = motion.main;
+const MotionHeader = motion.header;
+const MotionDiv = motion.div;
+const MotionArticle = motion.article;
+
+const cardAnimation = {
+  hidden: { opacity: 0, y: 14 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.35, ease: "easeOut" } },
+};
+
 const Projects = () => {
   const navigate = useNavigate();
+  const reduceMotion = useReducedMotion();
   return (
-    <div className="xs:w-[90%] sm:w-[85%] md:w-[80%] lg:w-[70%] xl:w-[65%] 2xl:w-[50%] flex flex-col gap-5">
-      <div className="w-full flex items-center gap-3">
+    <MotionMain
+      className="inner-page"
+      initial={reduceMotion ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.25 }}
+    >
+      <div className="inner-nav">
         <button
           onClick={() => navigate("/")}
-          className="flex items-center dark:text-white/45 gap-1 text-gray-500"
+          className="text-link"
         >
           <ArrowLeft size={17} /> Back to Home
         </button>
-        <h1 className="text-xl font-bold dark:text-white">Recent Project</h1>
       </div>
-      <div className="grid grid-cols-2 gap-5">
+      <MotionHeader
+        className="inner-header"
+        initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, delay: 0.05 }}
+      >
+        <p className="eyebrow">Project archive</p>
+        <h1>Things I’ve helped bring to life.</h1>
+        <p>Web applications, mobile experiences, and school projects built to solve practical problems.</p>
+      </MotionHeader>
+      <MotionDiv
+        className="project-grid"
+        initial={reduceMotion ? false : "hidden"}
+        animate="visible"
+        variants={{ visible: { transition: { staggerChildren: 0.06 } } }}
+      >
         {recent_projects.map((item, index) => (
-          <div
-            key={index}
-            className="border border-gray-200 dark:border-white/20 self-start rounded-lg shadow p-3 flex flex-col gap-2"
+          <MotionArticle
+            key={item.title}
+            className="project-card"
+            variants={reduceMotion ? undefined : cardAnimation}
+            whileHover={reduceMotion ? undefined : { y: -3 }}
+            transition={{ duration: 0.18 }}
           >
-            <h1 className="font-semibold text-sm">{item.title}</h1>
-            <p className="text-sm text-gray-500 dark:text-white/45">{item.desc}</p>
-            <div className="flex flex-wrap gap-2">
-              {item.tools.map((tool, index) => (
-                <span
-                  className="text-xs font-semibold dark:text-gray-200 py-0.5 px-2 rounded-full  bg-slate-100 border border-slate-300 dark:bg-gray-200/10 dark:border-transparent "
-                  key={index}
-                >
-                  {tool}
-                </span>
-              ))}
+            <div className="project-number"><FolderCode size={16} /> <span>0{index + 1}</span></div>
+            <h2>{item.title}</h2>
+            <p>{item.desc}</p>
+            <div className="tag-list">
+              {item.tools.map((tool) => <span key={tool}>{tool}</span>)}
             </div>
-          </div>
+          </MotionArticle>
         ))}
-      </div>
-    </div>
+      </MotionDiv>
+    </MotionMain>
   );
 };
 

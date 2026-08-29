@@ -1,15 +1,24 @@
   export const techstack=[
   {
       label: "FRONTEND",
-      items:["JavaScript", "React", "Tailwind CSS", "Shadcn ui", "Vite", "ESLint", "Styled Components"]
+      items:[
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "TanStack Query",
+        "Tailwind CSS",
+        "shadcn/ui",
+        "Styled Components",
+      ]
     },
     {
       label:"BACKEND",
-      items: ["Node.js", "Express.js", "Mongodb", "REST", "MySQL"],
+      items: ["Node.js", "Express.js", "MongoDB", "MySQL", "Upstash", "REST APIs"],
     },
    {
       label: "DEVELOPMENT TOOLS",
-      items:["PostMan", "Git", "Github", "VS Ccode", "Discord", "Trello", "Android Studio"],
+      items:["Linux", "Git", "GitHub", "VS Code", "Postman", "Vite", "ESLint", "Android Studio", "Trello"],
     },
    {
       label:"AI",
@@ -17,7 +26,7 @@
     },
     {
       label:"SECURITY & IDENTITY",
-      items:["JWT", "SHA", "OAuth2", "Bycrpt", "RBAC"],
+      items:["JWT", "SHA", "OAuth 2.0", "bcrypt", "RBAC"],
     },
     {
       label:"MOBILE DEVELOPMENT",
@@ -25,6 +34,6 @@
     },
     {
       label:"HOSTING",
-      items:["Vercel", "FireBase", "Render"]
+      items:["Vercel", "Firebase", "Render"]
     }
   ]

@@ -73,7 +73,17 @@
 body {
   margin: 0;
   box-sizing: border-box;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f8f8f6;
+  color: #18181b;
+  font-feature-settings: "ss01", "cv02", "cv03";
+  -webkit-font-smoothing: antialiased;
 }
+html { scroll-behavior: smooth; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; }
+::selection { background: #bfdbfe; color: #172554; }
 @custom-variant dark (&:where(.dark, .dark *));
 @theme {
   --color-primary-text: blue;
@@ -241,4 +251,211 @@ body {
   html {
     @apply font-sans;
   }
+}
+
+@layer components {
+  .site-root { @apply relative min-h-screen flex flex-col overflow-hidden transition-colors duration-300; background: #f8f8f6; color: #18181b; }
+  .site-root.dark { background: #0c0d0f; color: #f4f4f5; }
+  .page-glow { @apply pointer-events-none absolute left-1/2 top-[-28rem] h-[48rem] w-[48rem] -translate-x-1/2 rounded-full blur-3xl; background: rgba(37, 99, 235, .07); }
+  .portfolio-shell { @apply relative mx-auto w-full max-w-[1120px] px-5 sm:px-8 lg:px-10; }
+  .topbar { @apply flex h-24 items-center justify-between; }
+  .brand { @apply text-lg font-bold tracking-[-0.04em]; }
+  .brand span { @apply text-blue-600; }
+  .nav-links { @apply flex items-center gap-4 sm:gap-7; }
+  .nav-links > a { @apply hidden text-sm text-zinc-500 transition-colors hover:text-zinc-950 sm:block dark:text-zinc-400 dark:hover:text-white; }
+  .icon-button { @apply grid h-9 w-9 place-items-center rounded-full border border-zinc-200 bg-white/60 transition hover:border-zinc-400 dark:border-white/10 dark:bg-white/5 dark:hover:border-white/25; }
+  .hero { @apply grid min-h-[650px] items-center gap-12 border-b border-zinc-200/80 py-14 md:grid-cols-[1.3fr_.7fr] md:py-20 dark:border-white/10; }
+  .hero-copy { @apply max-w-[710px]; }
+  .availability { @apply mb-8 inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white/70 px-3 py-1.5 text-xs font-medium text-zinc-600 dark:border-white/10 dark:bg-white/5 dark:text-zinc-300; }
+  .availability span { @apply h-2 w-2 rounded-full bg-emerald-500; box-shadow: 0 0 0 4px rgba(16,185,129,.12); }
+  .eyebrow { @apply mb-3 text-xs font-semibold uppercase tracking-[.18em] text-blue-600 dark:text-blue-400; }
+  .hero h1 { @apply max-w-[750px] text-[clamp(2.8rem,7vw,5.5rem)] font-semibold leading-[.98] tracking-[-.065em]; }
+  .hero-description { @apply mt-7 max-w-[650px] text-base leading-7 text-zinc-600 sm:text-lg dark:text-zinc-400; }
+  .hero-actions { @apply mt-9 flex flex-col gap-3 sm:flex-row; }
+  .button { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500; }
+  .button-primary { @apply bg-zinc-950 text-white hover:-translate-y-0.5 hover:bg-blue-600 dark:bg-white dark:text-zinc-950 dark:hover:bg-blue-400; }
+  .button-secondary { @apply border border-zinc-200 bg-white/50 text-zinc-700 hover:-translate-y-0.5 hover:border-zinc-400 dark:border-white/10 dark:bg-white/5 dark:text-zinc-200 dark:hover:border-white/25; }
+  .hero-meta { @apply mt-8 flex flex-col gap-2 text-xs text-zinc-500 sm:flex-row sm:gap-6 dark:text-zinc-500; }
+  .hero-meta span { @apply flex items-center gap-1.5; }
+  .portrait-wrap { @apply mx-auto w-full max-w-[300px]; }
+  .portrait-frame { @apply relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-zinc-200 dark:bg-zinc-900; box-shadow: 0 24px 60px rgba(24,24,27,.13); }
+  .portrait-frame img { @apply absolute inset-0 h-full w-full object-cover transition-opacity duration-500; }
+  .portrait-frame img.is-hidden { @apply opacity-0; }
+  .portrait-note { @apply mx-4 -mt-7 relative flex flex-col rounded-2xl border border-zinc-200 bg-white/90 p-4 shadow-lg backdrop-blur dark:border-white/10 dark:bg-zinc-900/90; }
+  .portrait-note span { @apply text-[11px] uppercase tracking-wider text-zinc-500; }
+  .portrait-note strong { @apply mt-1 text-sm; }
+  .section-block { @apply border-b border-zinc-200/80 py-20 sm:py-28 dark:border-white/10; }
+  .section-heading { @apply mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end; }
+  .section-heading h2, .about-grid h2, .journey-intro h2, .contact-card h2 { @apply max-w-[620px] text-3xl font-semibold tracking-[-.04em] sm:text-4xl; }
+  .section-description, .journey-intro > p:last-child { @apply mt-3 max-w-[560px] leading-7 text-zinc-600 dark:text-zinc-400; }
+  .text-link { @apply inline-flex shrink-0 items-center gap-1 self-start text-sm font-semibold transition hover:text-blue-600 sm:self-auto dark:hover:text-blue-400; }
+  .project-grid { @apply grid gap-4 md:grid-cols-2; }
+  .project-card { @apply relative flex min-h-[285px] flex-col rounded-2xl border border-zinc-200 bg-white/60 p-6 transition duration-300 hover:-translate-y-1 hover:border-zinc-300 hover:shadow-xl hover:shadow-zinc-900/5 dark:border-white/10 dark:bg-white/[.025] dark:hover:border-white/20; }
+  .project-number { @apply mb-10 font-mono text-xs text-zinc-400; }
+  .project-card h3 { @apply pr-8 text-xl font-semibold tracking-[-.025em]; }
+  .project-card p { @apply mt-3 line-clamp-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400; }
+  .tag-list { @apply mt-auto flex flex-wrap gap-1.5 pt-6; }
+  .tag-list span { @apply rounded-full bg-zinc-100 px-2.5 py-1 text-[11px] font-medium text-zinc-600 dark:bg-white/[.07] dark:text-zinc-300; }
+  .about-grid { @apply grid gap-10 md:grid-cols-[.8fr_1.2fr] md:gap-20; }
+  .about-copy { @apply space-y-5 text-base leading-7 text-zinc-600 dark:text-zinc-400; }
+  .capability-list { @apply grid gap-3 pt-3 sm:grid-cols-2; }
+  .capability-list li { @apply flex items-center gap-2 text-sm font-medium text-zinc-800 dark:text-zinc-200; }
+  .capability-list svg { @apply text-blue-600 dark:text-blue-400; }
+  .stack-grid { @apply grid gap-px overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-200 sm:grid-cols-2 dark:border-white/10 dark:bg-white/10; }
+  .stack-group { @apply bg-[#f8f8f6] p-6 sm:p-8 dark:bg-[#0c0d0f]; }
+  .stack-group h3 { @apply mb-3 text-xs font-semibold tracking-[.12em] text-zinc-500; }
+  .stack-group p { @apply text-sm leading-7 text-zinc-700 dark:text-zinc-300; }
+  .journey-grid { @apply grid gap-14 md:grid-cols-[.8fr_1.2fr] md:gap-20; }
+  .journey-intro { @apply md:sticky md:top-10 md:self-start; }
+  .timeline-item { @apply grid grid-cols-[24px_1fr] gap-4 pb-10 last:pb-0; }
+  .timeline-marker { @apply relative flex justify-center; }
+  .timeline-marker::after { content: ""; @apply absolute top-4 bottom-[-2.5rem] w-px bg-zinc-200 dark:bg-white/10; }
+  .timeline-item:last-child .timeline-marker::after { @apply hidden; }
+  .timeline-marker span { @apply relative z-10 mt-1 h-2.5 w-2.5 rounded-full border-2 border-zinc-400 bg-[#f8f8f6] dark:bg-[#0c0d0f]; }
+  .timeline-marker span.active { @apply border-blue-600 bg-blue-600; box-shadow: 0 0 0 5px rgba(37,99,235,.1); }
+  .timeline-year { @apply font-mono text-xs text-blue-600 dark:text-blue-400; }
+  .timeline-item h3 { @apply mt-1 text-base font-semibold; }
+  .timeline-item p { @apply mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400; }
+  .photo-strip { @apply flex snap-x gap-3 overflow-x-auto pb-3; scrollbar-width: thin; }
+  .photo-strip img { @apply aspect-[4/3] w-[72vw] max-w-[300px] shrink-0 snap-start rounded-2xl object-cover grayscale-[25%] transition duration-300 hover:grayscale-0; }
+  .contact-card { @apply my-20 flex flex-col justify-between gap-10 rounded-3xl bg-zinc-950 p-8 text-white sm:p-12 md:flex-row md:items-end dark:bg-white dark:text-zinc-950; }
+  .contact-card .eyebrow { @apply text-blue-400 dark:text-blue-600; }
+  .contact-card p:last-child { @apply mt-4 text-sm text-zinc-400 dark:text-zinc-600; }
+  .contact-actions { @apply flex shrink-0 flex-col gap-3 sm:flex-row; }
+  .contact-card .button-primary { @apply bg-white text-zinc-950 hover:bg-blue-400 dark:bg-zinc-950 dark:text-white dark:hover:bg-blue-600; }
+  .contact-card .button-secondary { @apply border-white/20 bg-white/5 text-white hover:border-white/40 dark:border-zinc-300 dark:bg-transparent dark:text-zinc-800; }
+  .site-footer { @apply relative mx-auto flex w-full max-w-[1120px] flex-col justify-between gap-2 px-5 pb-10 text-xs text-zinc-500 sm:flex-row sm:px-8 lg:px-10; }
+  .inner-page { @apply relative mx-auto w-full max-w-[1120px] flex-1 px-5 pb-24 sm:px-8 lg:px-10; }
+  .inner-nav { @apply flex h-24 items-center; }
+  .inner-header { @apply max-w-[760px] py-14 sm:py-20; }
+  .inner-header h1 { @apply text-[clamp(2.5rem,6vw,4.75rem)] font-semibold leading-[1.02] tracking-[-.055em]; }
+  .inner-header > p:last-child { @apply mt-6 max-w-[590px] text-base leading-7 text-zinc-600 dark:text-zinc-400; }
+  .project-number { @apply flex items-center justify-between; }
+  .project-card h2 { @apply pr-8 text-xl font-semibold tracking-[-.025em]; }
+  .stack-group-large { @apply min-h-[180px]; }
+  .stack-group-large h2 { @apply mb-6 text-xs font-semibold tracking-[.12em] text-zinc-500; }
+  .stack-group-large .tag-list { @apply mt-0 pt-0; }
+  .not-found { @apply relative mx-auto flex min-h-[calc(100vh-120px)] w-full max-w-[760px] flex-1 flex-col items-center justify-center px-5 pb-20 text-center; }
+  .error-code { @apply font-mono text-xs tracking-[.25em] text-blue-600 dark:text-blue-400; }
+  .error-label { @apply mt-5 flex items-center gap-2 rounded-full border border-zinc-200 px-3 py-1.5 text-xs text-zinc-500 dark:border-white/10; }
+  .not-found h1 { @apply mt-7 text-4xl font-semibold tracking-[-.045em] sm:text-6xl; }
+  .not-found > p { @apply mt-4 text-zinc-600 dark:text-zinc-400; }
+}
+
+@media (max-width: 767px) {
+  .hero { min-height: auto; }
+  .portrait-wrap { @apply order-first max-w-[220px]; }
+  .portrait-note { @apply hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+@layer components {
+  .compact-portfolio { @apply relative mx-auto flex w-full max-w-[960px] flex-col gap-4 px-4 py-10 sm:px-6 sm:py-14; }
+  .profile-card, .compact-panel { @apply rounded-xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/[.035]; }
+  .profile-card { @apply flex gap-5 sm:p-6; }
+  .profile-photo { @apply relative h-32 w-32 shrink-0 overflow-hidden rounded-lg bg-zinc-100 sm:h-36 sm:w-36 dark:bg-white/5; }
+  .profile-photo img { @apply absolute inset-0 h-full w-full object-cover transition-opacity duration-300; }
+  .profile-photo img.hidden-photo { @apply opacity-0; }
+  .profile-content { @apply flex min-w-0 flex-1 flex-col; }
+  .profile-heading { @apply flex items-start justify-between gap-4; }
+  .name-row { @apply flex flex-wrap items-center gap-3; }
+  .name-row h1 { @apply text-2xl font-bold tracking-[-.035em] sm:text-3xl; }
+  .profile-role { @apply mt-1 text-sm font-medium text-zinc-600 dark:text-zinc-300; }
+  .status-badge { @apply inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-400; }
+  .status-badge i, .available-text i { @apply h-1.5 w-1.5 rounded-full bg-emerald-500; }
+  .profile-summary { @apply mt-4 max-w-[620px] text-sm leading-6 text-zinc-600 dark:text-zinc-400; }
+  .profile-meta { @apply mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-zinc-500 dark:text-zinc-400; }
+  .profile-meta span { @apply flex items-center gap-1.5; }
+  .profile-actions { @apply mt-5 flex flex-wrap gap-2; }
+  .compact-button { @apply inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-zinc-200 px-3.5 text-xs font-semibold transition hover:border-zinc-400 hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:border-white/10 dark:hover:border-white/25 dark:hover:bg-white/5; }
+  .compact-button.primary { @apply border-zinc-900 bg-zinc-900 text-white hover:border-blue-600 hover:bg-blue-600 dark:border-white dark:bg-white dark:text-zinc-900 dark:hover:border-blue-400 dark:hover:bg-blue-400; }
+  .compact-grid { @apply grid items-start gap-4 lg:grid-cols-[minmax(0,1.65fr)_minmax(270px,.8fr)]; }
+  .compact-main-column, .compact-side-column { @apply flex min-w-0 flex-col gap-4; }
+  .compact-section-title { @apply mb-4 flex items-center justify-between gap-4; }
+  .compact-section-title h2 { @apply text-base font-bold tracking-[-.015em]; }
+  .small-link { @apply inline-flex items-center gap-1 text-xs font-semibold text-zinc-500 transition hover:text-blue-600 dark:text-zinc-400 dark:hover:text-blue-400; }
+  .about-text { @apply space-y-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400; }
+  .simple-stats { @apply mt-5 grid grid-cols-3 divide-x divide-zinc-200 rounded-lg bg-zinc-50 py-3 dark:divide-white/10 dark:bg-white/[.035]; }
+  .simple-stats div { @apply flex flex-col items-center px-2 text-center; }
+  .simple-stats strong { @apply text-lg; }
+  .simple-stats span { @apply mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400; }
+  .compact-stack { @apply space-y-4; }
+  .compact-stack h3 { @apply mb-2 text-[11px] font-semibold uppercase tracking-[.1em] text-zinc-500; }
+  .compact-tags { @apply flex flex-wrap gap-1.5; }
+  .compact-tags span { @apply rounded-md border border-zinc-200 bg-zinc-50 px-2 py-1 text-[11px] font-medium text-zinc-600 dark:border-white/10 dark:bg-white/[.045] dark:text-zinc-300; }
+  .compact-projects { @apply grid gap-3 sm:grid-cols-2; }
+  .compact-projects article { @apply flex min-h-[190px] flex-col rounded-lg border border-zinc-200 p-4 transition hover:border-zinc-300 hover:shadow-sm dark:border-white/10 dark:hover:border-white/20; }
+  .project-title-row { @apply flex items-start gap-2; }
+  .project-title-row svg { @apply mt-0.5 shrink-0 text-zinc-400; }
+  .project-title-row h3 { @apply text-sm font-semibold leading-5; }
+  .compact-projects article > p { @apply mt-2 line-clamp-3 text-xs leading-5 text-zinc-500 dark:text-zinc-400; }
+  .compact-projects .compact-tags { @apply mt-auto pt-3; }
+  .quick-info dl { @apply divide-y divide-zinc-100 dark:divide-white/10; }
+  .quick-info dl > div { @apply py-3 first:pt-0 last:pb-0; }
+  .quick-info dt { @apply mb-1 text-[10px] font-semibold uppercase tracking-[.1em] text-zinc-400; }
+  .quick-info dd { @apply break-words text-xs font-medium text-zinc-700 dark:text-zinc-300; }
+  .quick-info dd a { @apply text-blue-600 hover:underline dark:text-blue-400; }
+  .available-text { @apply flex items-center gap-2; }
+  .compact-timeline-item { @apply grid grid-cols-[16px_1fr] gap-3 pb-5 last:pb-0; }
+  .compact-marker { @apply relative flex justify-center; }
+  .compact-marker::after { content: ""; @apply absolute top-3 bottom-[-1.25rem] w-px bg-zinc-200 dark:bg-white/10; }
+  .compact-timeline-item:last-child .compact-marker::after { @apply hidden; }
+  .compact-marker span { @apply relative z-10 mt-1 h-2 w-2 rounded-full border-2 border-zinc-300 bg-white dark:border-zinc-600 dark:bg-zinc-900; }
+  .compact-marker span.current { @apply border-blue-600 bg-blue-600; }
+  .compact-timeline time { @apply text-[10px] font-semibold text-blue-600 dark:text-blue-400; }
+  .compact-timeline h3 { @apply mt-0.5 text-xs font-semibold leading-4; }
+  .compact-timeline p { @apply mt-1 text-[11px] leading-4 text-zinc-500 dark:text-zinc-400; }
+  .photo-panel { @apply overflow-hidden; }
+  .compact-photos { @apply grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-6; }
+  .compact-photos img { @apply aspect-square h-full w-full rounded-lg object-cover; }
+  .recommendation-count { @apply text-[11px] text-zinc-400; }
+  .featured-recommendation { @apply rounded-lg border border-zinc-200 bg-zinc-50 p-5 dark:border-white/10 dark:bg-white/[.025]; }
+  .featured-recommendation > svg { @apply text-blue-600 dark:text-blue-400; }
+  .featured-recommendation blockquote { @apply mt-3 max-w-[760px] text-sm leading-6 text-zinc-700 dark:text-zinc-300; }
+  .reviewer { @apply flex items-center gap-3; }
+  .featured-reviewer { @apply mt-5; }
+  .reviewer-avatar { @apply grid h-9 w-9 shrink-0 place-items-center rounded-full bg-zinc-900 text-[11px] font-bold text-white dark:bg-white dark:text-zinc-900; }
+  .reviewer strong { @apply block text-xs font-semibold; }
+  .reviewer small { @apply mt-0.5 block text-[10px] text-zinc-500 dark:text-zinc-400; }
+  .reviewer-list { @apply mt-3 grid gap-2 sm:grid-cols-3; }
+  .reviewer-option { @apply flex min-w-0 items-center gap-3 rounded-lg border border-zinc-200 px-3 py-3 text-left transition hover:border-zinc-400 dark:border-white/10 dark:hover:border-white/25; }
+  .reviewer-option > span:last-child { @apply min-w-0; }
+  .reviewer-option strong, .reviewer-option small { @apply block truncate; }
+  .reviewer-option strong { @apply text-xs font-semibold; }
+  .reviewer-option small { @apply mt-0.5 text-[10px] text-zinc-500 dark:text-zinc-400; }
+  .reviewer-option.selected { @apply border-blue-300 bg-blue-50/70 ring-1 ring-blue-200 dark:border-blue-500/40 dark:bg-blue-500/10 dark:ring-blue-500/20; }
+  .reviewer-option.selected .reviewer-avatar { @apply bg-blue-600 text-white dark:bg-blue-400 dark:text-zinc-950; }
+  .toolkit-grid { @apply grid items-start gap-3 sm:grid-cols-2; }
+  .toolkit-card { @apply rounded-xl border border-zinc-200 bg-white p-5 shadow-sm transition-colors hover:border-zinc-300 dark:border-white/10 dark:bg-white/[.035] dark:hover:border-white/20; }
+  .toolkit-card-header { @apply flex items-center gap-3 border-b border-zinc-100 pb-4 dark:border-white/10; }
+  .toolkit-icon { @apply grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-zinc-100 text-zinc-500 dark:bg-white/[.07] dark:text-zinc-300; }
+  .toolkit-card-header > div { @apply min-w-0 flex-1; }
+  .toolkit-number { @apply block font-mono text-[9px] leading-none text-zinc-400; }
+  .toolkit-card h2 { @apply mt-1 text-xs font-bold tracking-[.08em] text-zinc-800 dark:text-zinc-100; }
+  .toolkit-count { @apply grid h-6 min-w-6 place-items-center rounded-full bg-zinc-100 px-1.5 text-[10px] font-semibold text-zinc-500 dark:bg-white/[.07] dark:text-zinc-400; }
+  .toolkit-items { @apply mt-4 flex flex-wrap gap-2; }
+  .toolkit-items span { @apply rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1.5 text-xs font-medium text-zinc-600 dark:border-white/10 dark:bg-white/[.04] dark:text-zinc-300; }
+  .inner-page { @apply max-w-[960px] px-4 sm:px-6; }
+  .inner-nav { @apply h-20; }
+  .inner-header { @apply max-w-[620px] py-8 sm:py-12; }
+  .inner-header h1 { @apply text-3xl leading-tight tracking-[-.035em] sm:text-4xl; }
+  .inner-header > p:last-child { @apply mt-4 text-sm leading-6; }
+  .inner-page .project-card { @apply min-h-[230px] rounded-xl bg-white p-5 shadow-sm dark:bg-white/[.035]; }
+  .inner-page .project-number { @apply mb-6; }
+  .inner-page .project-card h2 { @apply text-base; }
+  .inner-page .stack-group-large { @apply min-h-[150px] bg-white p-5 shadow-sm dark:bg-white/[.035]; }
+  .site-footer { @apply max-w-[960px] px-4 sm:px-6; }
+}
+
+@media (max-width: 639px) {
+  .profile-card { @apply flex-col; }
+  .profile-photo { @apply h-24 w-24; }
+  .profile-heading { @apply gap-2; }
+  .name-row { @apply items-start gap-2; }
+  .name-row h1 { @apply w-full; }
+  .profile-actions .compact-button { @apply flex-1; }
 }
