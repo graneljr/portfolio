@@ -14,11 +14,11 @@
     },
     {
       label:"BACKEND",
-      items: ["Node.js", "Express.js", "MongoDB", "MySQL", "Upstash", "REST APIs"],
+      items: ["Node.js", "Express.js", "MongoDB", "MySQL", "Upstash", "REST APIs", "Supabase", "Next.js"],
     },
    {
       label: "DEVELOPMENT TOOLS",
-      items:["Linux", "Git", "GitHub", "VS Code", "Postman", "Vite", "ESLint", "Android Studio", "Trello"],
+      items:["Linux", "Git", "GitHub", "VS Code", "Postman", "Vite", "ESLint", "Android Studio", "Trello", "CI/CD", "Github Actions"],
     },
    {
       label:"AI",
@@ -30,10 +30,10 @@
     },
     {
       label:"MOBILE DEVELOPMENT",
-      items:["Kotlin", "React Native"]
+      items:["Flutter"]
     },
     {
       label:"HOSTING",
-      items:["Vercel", "Firebase", "Render"]
+      items:["Vercel", "Firebase", "Render", "Hostinger", "Railway"]
     }
   ]

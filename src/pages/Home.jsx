@@ -73,12 +73,12 @@ const recommendations = [
   {
     name: "Juan dela Cruz",
     initials: "JD",
-    role: "Senior Developer · Freelance",
+    role: "Freelance",
     quote: "I had the pleasure of collaborating with Armando on a freelance project. He wrote clean, well-structured code and communicated clearly throughout the engagement.",
   },
   {
-    name: "Lea Reyes",
-    initials: "LR",
+    name: "Jameala DG. Santos",
+    initials: "JS",
     role: "Classmate",
     quote: "Whenever our group got stuck, Armando was the first to help. He explains things patiently and makes sure everyone understands before moving on.",
   },
@@ -119,7 +119,7 @@ function Home() {
                 <h1>Armando Granel Jr</h1>
                 <span className="status-badge"><i /> Open to work</span>
               </div>
-              <p className="profile-role">Full-stack Developer · BSIT Student</p>
+              <p className="profile-role">Agentic Developer</p>
             </div>
             <button
               type="button"
